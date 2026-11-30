@@ -23,8 +23,10 @@ const projects = [
     name: "Tessel Pass",
     folder: "tesselpass",
     url: "https://tesselpass.liliumapps.com",
+    banner: "/apps/tesselpass.webp",
+    store: "https://play.google.com/store/apps/details?id=com.liliumapps.tesselpass",
     platforms: ["Android"],
-    status: "Coming soon",
+    status: "On Google Play",
     summary:
       "An offline, zero-knowledge vault for passwords, 2FA codes, cards, and secure notes. No internet permission at all.",
     listed: true,
