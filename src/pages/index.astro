@@ -1,0 +1,47 @@
+---
+// The studio's home page: every listed project (lilium-web/src/apps.ts), what
+// the studio stands for, and how to get in touch.
+import Base from "@liliumapps/web/layouts/Base.astro"
+import Hero from "@liliumapps/web/components/Hero.astro"
+import HeroBanners from "@liliumapps/web/components/HeroBanners.astro"
+import AppGrid from "@liliumapps/web/components/AppGrid.astro"
+import Principles from "@liliumapps/web/components/Principles.astro"
+import LatestPosts from "@liliumapps/web/components/LatestPosts.astro"
+import Cta from "@liliumapps/web/components/Cta.astro"
+import { projects, studio } from "@liliumapps/web/config"
+import { organizationJsonLd } from "@liliumapps/web/seo"
+import { utm } from "@liliumapps/web/utm"
+import site from "../../site.config"
+
+const PRINCIPLES: [string, string][] = [
+  ["Private by default", "Your data stays on your device unless you choose otherwise."],
+  ["Made with care", "Small, focused apps polished down to the details, and fast on the hardware you already have."],
+  ["Built to last", "Native, fast, and maintained for the long run."],
+]
+
+const listed = projects.filter(p => p.listed)
+const published = listed.filter(p => p.store)
+const tools = listed.filter(p => p.install && !p.store)
+const [lead, next] = published
+const tag = (url: string, campaign: string) => utm(url, site.utmSource, campaign)
+---
+<Base path="/" jsonLd={organizationJsonLd()}>
+  <Hero
+    pill={["New", `${lead.name} is on Google Play`]}
+    title="Thoughtful software for desktop and mobile."
+    sub="Lilium Apps is a small, independent studio making private, carefully crafted apps for Android, iPhone, Windows, Mac, and Linux."
+    note="Independent · Private by default · Made with care"
+  >
+    <a class="button light" href="#apps">See our apps</a>
+    <a class="button ghost" href={tag(studio.developerPage, "hero")}>Google Play</a>
+    <HeroBanners slot="media" front={lead.banner!} back={next?.banner} />
+  </Hero>
+  <AppGrid id="apps" eyebrow="Apps" heading="On Google Play today" items={published} campaign="apps_list" />
+  <AppGrid id="tools" eyebrow="Developer tools" heading="For your terminal" items={tools} campaign="tools_list" />
+  <Principles id="about" eyebrow="About" heading="Software that respects the people who use it" items={PRINCIPLES} />
+  <LatestPosts heading="News from the studio" />
+  <Cta id="contact" heading="Say hello" line="Questions, feedback, or ideas? We read every message.">
+    <a class="button light" href={`mailto:${studio.email}`}>{studio.email}</a>
+    <a class="button ghost" href={tag(studio.developerPage, "more_apps")}>More apps on Google Play</a>
+  </Cta>
+</Base>

@@ -1,18 +1,17 @@
 {
-  "name": "liliumapps-website",
+  "name": "liliumapps.com",
   "private": true,
-  "description": "liliumapps.com — the Lilium Apps website",
-  "version": "1.0.0",
+  "description": "liliumapps.com — the Lilium Apps studio website",
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "develop": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro build && node ../../liliumapps/lilium-web/scripts/check-site.mjs dist"
   },
   "dependencies": {
-    "gatsby": "^5.14.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@liliumapps/web": "file:../../liliumapps/lilium-web",
+    "astro": "^7.5.1"
   }
 }

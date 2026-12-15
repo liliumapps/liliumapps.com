@@ -14,20 +14,35 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# The site builds from the shared theme, liliumapps/lilium-web, checked out
+# beside it as in the LiliumApps folder (../../liliumapps/lilium-web).
+env:
+  SITE: work/liliumapps/liliumapps.com
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: work/liliumapps/liliumapps.com
+      - uses: actions/checkout@v4
+        with:
+          repository: liliumapps/lilium-web
+          path: work/liliumapps/lilium-web
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: ${{ env.SITE }}/.nvmrc
           cache: npm
+          cache-dependency-path: ${{ env.SITE }}/package-lock.json
       - run: npm ci
-      - run: npm run build
+        working-directory: ${{ env.SITE }}
+      # Builds, then checks links, anchors, canonicals, and the sitemap.
+      - run: npm run check
+        working-directory: ${{ env.SITE }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: ${{ env.SITE }}/dist
 
   deploy:
     needs: build
