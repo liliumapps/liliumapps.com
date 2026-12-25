@@ -7,6 +7,7 @@ import HeroBanners from "@liliumapps/web/components/HeroBanners.astro"
 import AppGrid from "@liliumapps/web/components/AppGrid.astro"
 import Principles from "@liliumapps/web/components/Principles.astro"
 import LatestPosts from "@liliumapps/web/components/LatestPosts.astro"
+import Coffee from "@liliumapps/web/components/Coffee.astro"
 import Cta from "@liliumapps/web/components/Cta.astro"
 import { projects, studio } from "@liliumapps/web/config"
 import { organizationJsonLd } from "@liliumapps/web/seo"
@@ -43,6 +44,6 @@ const tag = (url: string, campaign: string) => utm(url, site.utmSource, campaign
   <Cta id="contact" heading="Say hello" line="Questions, feedback, or ideas? We read every message.">
     <a class="button light" href={`mailto:${studio.email}`}>{studio.email}</a>
     <a class="button ghost" href={tag(studio.developerPage, "more_apps")}>More apps on Google Play</a>
-    <a class="button ghost" href={studio.coffee}>Buy us a coffee</a>
+    <Coffee />
   </Cta>
 </Base>
